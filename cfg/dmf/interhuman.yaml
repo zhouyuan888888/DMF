@@ -1,0 +1,63 @@
+dataset:
+  name: interhuman
+
+vae:
+  config: cfg/vae/interhuman.yaml
+  ckpt: ckpt/vae/interhuman/vae.ckpt
+
+dmf:
+  name: dmf_interhuman
+  d_model: 256
+  d_ffn: 1024
+  nhead: 8
+  scale_factor: 1.0
+  num_steps: 1
+
+  text_encoder:
+    clip_version: ViT-L/14@336px
+    d_text: 768
+    adapter_layers: 4
+    adapter_nhead: 8
+    adapter_ffn: 2048
+    adapter_dropout: 0.1
+
+  self_driven:
+    num_layers: 5
+    mlp_layers: 3
+
+  partner_driven:
+    num_layers: 5
+    mlp_layers: 3
+
+  meanflow:
+    time_sampler: logit_normal
+    time_mu: -0.4
+    time_sigma: 1.0
+    ratio_r_not_equal_t: 0.75
+    cond_dropout_prob: 0.1
+    cfg_omega: 1.8
+    cfg_kappa: 0.0
+    cfg_min_t: 0.0
+    cfg_max_t: 0.8
+
+  bootstrap:
+    ratio: 1.0
+    refine_interval: 50
+
+  train:
+    batch_size: 192
+    epochs: 200
+    lr: 1.0e-4
+    weight_decay: 0.01
+    lr_schedule: exponential
+    warmup_epochs: 10
+    warmup_start_factor: 1.0
+    lr_half_life: 200
+    devices: 2
+    num_workers: 8
+    check_val_every_n_epoch: 10
+    val_replications: 3
+    wandb:
+      enabled: false
+      project: dmf
+      entity: null

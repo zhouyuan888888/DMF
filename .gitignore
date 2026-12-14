@@ -1,0 +1,30 @@
+# data, third-party weights and outputs
+/data/*
+!/data/.gitkeep
+/deps/*
+!/deps/.gitkeep
+/outputs/*
+!/outputs/.gitkeep
+/ckpt/*
+!/ckpt/.gitkeep
+wandb/
+lightning_logs/
+
+# large binaries (normalization statistics in utils/ are kept)
+*.ckpt
+*.pt
+*.pth
+*.npz
+*.npy
+!utils/interhuman_mean.npy
+!utils/interhuman_std.npy
+
+# Python / editors / OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.history/
+.claude/
+.DS_Store

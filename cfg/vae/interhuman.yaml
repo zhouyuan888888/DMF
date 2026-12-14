@@ -1,0 +1,26 @@
+dataset:
+  name: interhuman
+
+vae:
+  name: vae_interhuman
+  d_input: 262
+  d_joint: 66
+  latent_size: 75
+  output_emb_width: 256
+  down_t: 2
+  stride_t: 2
+  width: 256
+  is_double: true
+  depth: 4
+  dilation_growth_rate: 3
+  activation: relu
+  norm: GN
+  beta_kl: 0.001
+
+  train:
+    lr: 1.0e-4
+    lr_half_life: 1000
+    batch_size: 64
+    num_workers: 4
+    epochs: 2000
+    check_val_every_n_epoch: 10
